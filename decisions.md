@@ -9,9 +9,9 @@ Issue #2 asks for an `E2E command:` line in AGENTS.md where this repo has
 end-to-end, browser or integration tests against real services. It has none:
 the nine tests in `tests/test_model.py` build `board.json` blocks in memory or
 write them under pytest's `tmp_path`, and `twin/` reads only the file path it
-is given. Nothing reaches a network service, a browser, a cluster, ~/repos or
-a real Agent City `board.json`, so the light `Test command:` already runs
-every test there is. AGENTS.md declares no `E2E command:` line, and the issue
+receives as its argument. No test reaches a network service, a browser, a
+cluster, ~/repos or a real Agent City `board.json`, so the light `Test command:`
+already runs the whole suite. AGENTS.md declares no `E2E command:` line, and the issue
 closes as not applicable.
 
 Declare one when the first test needs a real service, for example a test that
