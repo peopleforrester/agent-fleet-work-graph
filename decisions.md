@@ -3,6 +3,21 @@
 
 # Decisions
 
+## 2026-12-07 · No E2E command: every test runs on local data (#2)
+
+Issue #2 asks for an `E2E command:` line wherever the repo has end-to-end,
+browser or integration tests against a real service. The repo has none. All
+nine tests live in `tests/test_model.py`. Each one builds Agent City's
+`board.json` blocks in memory or writes a small file under pytest's `tmp_path`
+fixture. The code under test, `twin/model.py`, imports only `json`,
+`dataclasses`, `pathlib` and `typing`, and reads a single file from the path in
+its argument. No test reaches a network service, a browser, a cluster,
+`~/repos` or a live `board.json`.
+
+So AGENTS.md declares no `E2E command:` line, and the light `Test command:`
+alone gates `main`. Declare one with the first test that loads a live
+`board.json` from Agent City or drives the Relate page in a browser.
+
 ## 2026-12-07 · Python with uv for the model and its tests; pytest 9.2.0 and ruff 0.17.6 (#1)
 
 Issue #1 asks for a `Test command:` before any other work runs here, and the
