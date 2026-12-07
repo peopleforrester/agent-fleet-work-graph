@@ -1,0 +1,22 @@
+[project]
+name = "agent-fleet-work-graph"
+version = "0.1.0"
+description = "A graph twin of Agent City in Relate, built from a coding-agent fleet's scrubbed run history"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]
