@@ -3,6 +3,22 @@
 
 # Decisions
 
+## 2026-12-07 · No `E2E command:` while every test is a unit test (#2)
+
+Issue #2 asks for an `E2E command:` line in AGENTS.md where this repo has
+end-to-end, browser or integration tests against real services. It has none:
+the nine tests in `tests/test_model.py` build `board.json` blocks in memory or
+write them under pytest's `tmp_path`, and `twin/` reads only the file path it
+is given. Nothing reaches a network service, a browser, a cluster, ~/repos or
+a real Agent City `board.json`, so the light `Test command:` already runs
+every test there is. AGENTS.md declares no `E2E command:` line, and the issue
+closes as not applicable.
+
+Declare one when the first test needs a real service, for example a test that
+loads a live `board.json` from `agent-departure-board` or drives the Relate
+page in a browser; that test fails loudly when the service is missing and
+stays out of the `Test command:`.
+
 ## 2026-12-07 · Python with uv for the model and its tests; pytest 9.2.0 and ruff 0.17.6 (#1)
 
 Issue #1 asks for a `Test command:` before any other work runs here, and the
