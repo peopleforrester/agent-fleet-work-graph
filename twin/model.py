@@ -4,6 +4,8 @@
 
 `history` holds every run as a row of indexes into name lists; `network` lists the
 stations each line serves. A district is a destination's station, the repo group.
+No column carries an issue key (decisions.md), so a district is the finest trace of a
+run's work, and a layout with an `issue` column is refused like any other.
 """
 
 from __future__ import annotations

@@ -67,6 +67,13 @@ def test_decode_history_refuses_a_column_layout_it_does_not_know():
         decode_history(bad)
 
 
+def test_decode_history_refuses_an_issue_column_the_snapshot_does_not_carry():
+    bad = history([[101, 1000, 1600, 1, 0, 0, 0, 0, 1, 3]])
+    bad["columns"] = [*COLUMNS, "issue"]
+    with pytest.raises(ValueError, match="'issue'"):
+        decode_history(bad)
+
+
 def test_decode_history_refuses_an_index_past_its_list():
     with pytest.raises(ValueError, match="destination index 7"):
         decode_history(history([[103, 1000, 1600, 7, 0, 0, 0, 0, 1]]))

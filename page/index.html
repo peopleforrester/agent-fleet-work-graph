@@ -1,0 +1,34 @@
+<!-- ABOUTME: The twin's page: loads the scrubbed run-history snapshot into Relate in the browser -->
+<!-- ABOUTME: and asks the committed questions of it. Serve the repo root and open /page/. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Last Train to Merged: a graph twin of Agent City in Relate</title>
+  <style>
+    body { font: 15px/1.45 system-ui, sans-serif; margin: 2rem auto; max-width: 70rem; padding: 0 1rem; color: #1d1d1f; }
+    h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+    #status { color: #444; }
+    body[data-state="failed"] #status, .error { color: #b00020; }
+    .question { border-top: 1px solid #ddd; margin-top: 1.5rem; padding-top: 0.5rem; }
+    h2 { font-size: 1.15rem; }
+    pre { background: #f5f5f7; padding: 0.75rem; overflow-x: auto; font-size: 13px; }
+    form { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    table { border-collapse: collapse; margin-top: 0.5rem; font-size: 13px; }
+    th, td { border-bottom: 1px solid #eee; padding: 0.25rem 0.6rem; text-align: left; vertical-align: top; }
+    th { background: #fafafa; }
+  </style>
+</head>
+<body>
+  <h1>Last Train to Merged</h1>
+  <p>A graph twin of Agent City in Relate: every run of a coding-agent fleet is a train (a Run),
+    each account pool a rail line (a Line) and each repo group a district (a District). The
+    scrubbed run history (<code>data/snapshot.json</code>) loads into Relate, compiled to WebAssembly,
+    in this page. Runs carry no issue key, so a district is the finest trace of a run's work.</p>
+  <p id="status">Starting…</p>
+  <div id="questions"></div>
+  <script type="module" src="twin.js"></script>
+</body>
+</html>

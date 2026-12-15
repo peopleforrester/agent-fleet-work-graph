@@ -18,5 +18,9 @@ pythonpath = ["."]
 [dependency-groups]
 dev = [
     "pytest==9.2.0",
+    "relate-db==1.6.0",
     "ruff==0.17.6",
+]
+e2e = [
+    "playwright==1.66.0",
 ]
