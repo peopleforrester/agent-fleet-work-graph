@@ -3,7 +3,7 @@ Last Train to Merged: Inside a Coding-Agent Fleet. A graph twin of Agent City in
 
 ## Open the twin
 
-Serve the repo root with any static server and open `/page/`:
+To open the twin, serve the repo root with any static server and open `/page/` in a browser.
 
 ```sh
 python3 -m http.server 8000
@@ -24,7 +24,7 @@ questions in `queries/`. No install, no server of its own and no key.
   `OF_KIND` a Kind.
 - `queries/*.cypher`: the questions: stranded districts if a line runs out, where runs
   stall, which districts fail alike, and how a district's runs reach merged.
-- `twin/model.py`: the same graph in Python, which the tests hold the loader to.
+- `twin/model.py`: the same graph in Python; the tests check the loader against this model.
 - `twin/snapshot.py`: `uv run python -m twin.snapshot` refreshes the snapshot and refuses
   one that holds a hostname, IP or port.
 

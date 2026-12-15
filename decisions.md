@@ -28,7 +28,7 @@ and only the `lines` of the board's network. The board was generated
 runs started 2026-04-04 14:50 UTC to 2026-12-14 16:01 UTC: 33,785 departed,
 8,859 cancelled and 1,166 missed connections, to 52 destinations in 24
 districts on 5 lines. The board's own `totals` count 52,435 runs; the served
-history holds fewer, and nothing in the served data says which are left out,
+history holds fewer, and the missing runs cannot be identified from the served data,
 so a figure quoted from this repo counts the 43,810. File SHA-256
 `c75555e2ccc00c3c3e3d98fc124942d9e5108785e888e3eeb49c35840de5f553`.
 
@@ -51,7 +51,7 @@ of 5,000 runs with a progress line, and asks the four committed questions in
 `queries/`. Tests run the same Cypher through `relate-db` 1.6.0 (PyPI, the same
 engine release, a dev dependency pinned 2026-12-15) and check that it builds
 exactly the relationships `twin/model.py` builds, and each question's answer
-on a small snapshot. `docs/gotchas-relate.md` holds what the docs warn about.
+on a small snapshot. Relate's documented pitfalls are listed in `docs/gotchas-relate.md`.
 
 **The questions.** Stranded districts if a line runs out, where runs stall
 and of what kind, which districts fail alike, and how a district's runs reach
